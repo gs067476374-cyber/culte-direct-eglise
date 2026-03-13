@@ -1,0 +1,253 @@
+index.html
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Culte en Direct</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+overflow:hidden;
+}
+
+/* vidéo arrière-plan */
+
+video{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+}
+
+/* filtre sombre */
+
+.overlay{
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+z-index:-1;
+}
+
+/* cadre */
+
+.container{
+width:95%;
+max-width:500px;
+background:rgba(0,0,0,0.5);
+border:2px solid gold;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 25px gold;
+}
+
+/* calendrier */
+
+.calendar table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+}
+
+.calendar th{
+color:gold;
+padding:5px;
+}
+
+.calendar td{
+padding:8px;
+border:1px solid #444;
+}
+
+.event{
+background:gold;
+color:black;
+font-weight:bold;
+border-radius:50%;
+}
+
+/* compteur */
+
+.timer{
+font-size:28px;
+font-weight:bold;
+margin:15px 0;
+font-family:"Courier New";
+letter-spacing:3px;
+color:#FFD700;
+}
+
+/* boutons */
+
+button{
+margin-top:10px;
+padding:12px 18px;
+font-size:16px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.reminder{
+background:gold;
+}
+
+.whatsapp{
+background:#25D366;
+color:white;
+}
+
+.message{
+font-size:14px;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline>
+<source src="video30s.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<h2>CALENDRIER DU CULTE</h2>
+
+<div class="calendar">
+
+<table>
+
+<tr>
+<th>Lu</th><th>Ma</th><th>Me</th><th>Je</th><th>Ve</th><th>Sa</th><th>Di</th>
+</tr>
+
+<tr>
+<td></td><td></td><td></td><td></td><td></td><td></td><td>1</td>
+</tr>
+
+<tr>
+<td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
+</tr>
+
+<tr>
+<td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td>
+<td class="event">15</td>
+</tr>
+
+<tr>
+<td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td>
+</tr>
+
+</table>
+
+</div>
+
+<div>📅 Dimanche 15 Mars 2026</div>
+<div>⏰ Début du culte : 09H00</div>
+
+<div class="timer" id="countdown">Chargement...</div>
+
+<button class="reminder" onclick="addReminder()">
+🔔 Programmer un rappel
+</button>
+
+<br>
+
+<button class="whatsapp" onclick="joinWhatsApp()">
+📱 Rejoindre le live WhatsApp
+</button>
+
+<div class="message">
+
+Bien-aimés dans le Seigneur,<br>
+le culte de ce dimanche 15 mars 2026<br>
+sera diffusé en live dans le groupe WhatsApp<br>
+de l'Église Ambassade de Christ.
+
+</div>
+
+</div>
+
+<script>
+
+/* compte à rebours */
+
+var eventDate = new Date("Mar 15, 2026 09:00:00").getTime();
+
+setInterval(function(){
+
+var now = new Date().getTime();
+
+var distance = eventDate - now;
+
+var days = Math.floor(distance/(1000*60*60*24));
+var hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+var seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+days+" J "+hours+" H "+minutes+" M "+seconds+" S";
+
+},1000);
+
+
+/* rappel calendrier */
+
+function addReminder(){
+
+var start="20260315T090000";
+var end="20260315T100000";
+
+var title=encodeURIComponent("Culte en direct - Église Ambassade de Christ");
+
+var details=encodeURIComponent("Culte diffusé en live dans le groupe WhatsApp");
+
+var url="https://calendar.google.com/calendar/render?action=TEMPLATE"
++"&text="+title
++"&dates="+start+"/"+end
++"&details="+details;
+
+window.open(url,"_blank");
+
+}
+
+
+/* bouton WhatsApp */
+
+function joinWhatsApp(){
+
+window.open("https://chat.whatsapp.com/TON-LIEN-DU-GROUPE");
+
+}
+
+</script>
+
+</body>
+</html>
+Commit new file
